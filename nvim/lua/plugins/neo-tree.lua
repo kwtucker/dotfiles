@@ -13,6 +13,26 @@ return {
     },
     opts = {
       close_if_last_window = true,
+      event_handlers = {
+        {
+          event = "file_opened",
+          handler = function()
+            vim.schedule(function()
+              for _, buf in ipairs(vim.api.nvim_list_bufs()) do
+                if
+                  vim.api.nvim_buf_is_valid(buf)
+                  and vim.b[buf].dotfiles_neotree_startup_scratch
+                  and vim.api.nvim_buf_get_name(buf) == ""
+                  and not vim.bo[buf].modified
+                  and #vim.fn.win_findbuf(buf) == 0
+                then
+                  vim.api.nvim_buf_delete(buf, { force = true })
+                end
+              end
+            end)
+          end,
+        },
+      },
       window = {
         width = 30,
       },
