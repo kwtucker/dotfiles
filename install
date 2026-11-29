@@ -74,17 +74,40 @@ step "mise"
 # Link mise.toml as the global mise config (contains both tools and settings).
 mkdir -p "$XDG_CONFIG_HOME/mise"
 ln -sf "$DOTFILES_DIR/mise.toml" "$XDG_CONFIG_HOME/mise/config.toml"
-export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
 
-if ! command -v mise &>/dev/null; then
-  echo "  installing mise..."
-  # Pinned release + verified checksum; no `curl | sh`. See
-  # scripts/bootstrap-mise.sh and the README supply-chain notes.
-  "$DOTFILES_DIR/scripts/bootstrap-mise.sh"
-  export PATH="$HOME/.local/share/mise/shims:$HOME/.local/bin:$PATH"
-  ok "mise installed"
+# Keep the pinned user-local mise ahead of any shim so the version check and
+# the bootstrap destination refer to the same binary.
+MISE_BOOTSTRAP_DEST="${MISE_BOOTSTRAP_DEST:-$HOME/.local/bin/mise}"
+export MISE_BOOTSTRAP_DEST
+MISE_BOOTSTRAP_BIN_DIR="$(dirname "$MISE_BOOTSTRAP_DEST")"
+export PATH="$MISE_BOOTSTRAP_BIN_DIR:$HOME/.local/share/mise/shims:$PATH"
+
+# --print-version comes from the bootstrap script itself, so the pin has one
+# source of truth even when MISE_BOOTSTRAP_VERSION is overridden.
+MISE_WANT="$("$DOTFILES_DIR/scripts/bootstrap-mise.sh" --print-version)"
+MISE_HAVE=""
+if command -v mise &>/dev/null; then
+  MISE_HAVE="$(mise --version 2>/dev/null | awk 'NR == 1 { print $1 }')"
+  MISE_HAVE="${MISE_HAVE#v}"
+fi
+
+if [ "$MISE_HAVE" = "$MISE_WANT" ]; then
+  ok "mise $MISE_HAVE already present"
 else
-  ok "mise already present"
+  if [ -n "$MISE_HAVE" ]; then
+    echo "  mise $MISE_HAVE does not match pin $MISE_WANT — updating"
+  else
+    echo "  installing mise $MISE_WANT..."
+  fi
+  "$DOTFILES_DIR/scripts/bootstrap-mise.sh" --force
+  hash -r
+  MISE_HAVE="$(mise --version 2>/dev/null | awk 'NR == 1 { print $1 }')"
+  MISE_HAVE="${MISE_HAVE#v}"
+  if [ "$MISE_HAVE" != "$MISE_WANT" ]; then
+    echo "error: mise is '$MISE_HAVE' after bootstrap, expected $MISE_WANT" >&2
+    exit 1
+  fi
+  ok "mise $MISE_HAVE installed"
 fi
 
 # Trust only the repository's global config. A missing exec bit on a tool

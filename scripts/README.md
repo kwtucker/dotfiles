@@ -37,7 +37,7 @@ them afterward; no persistent test suite belongs here.
 | `lib/tools.sh` | Pure profile comparison/local declaration parsing | Sourced; does not uninstall tools |
 | `lib/gpg.sh` | Generate ignored agent config; delegate home link changes | Install/clean; missing shim is a reported skip, conflicts fail |
 | `lib/fetch.sh`, `fetch` | HTTPS download, size/digest checks, temporary file and rename | 0 success, 1 download/verification failure, 2 usage/dependency errors |
-| `bootstrap-mise.sh` | Verify release archive/checksums and install user-local mise | 0 installed/skipped; failures nonzero |
+| `bootstrap-mise.sh` | Verify release archive/checksums and install user-local mise; `--print-version` reports the pin | 0 installed/skipped/version printed; failures nonzero |
 
 State CLI forms:
 

@@ -9,11 +9,11 @@
 #   scripts/bootstrap-mise.sh [--force]
 #
 # Overrides (for a deliberate bump or a local test):
-#   MISE_BOOTSTRAP_VERSION=v2026.11.8
+#   MISE_BOOTSTRAP_VERSION=v2026.11.15
 #   MISE_BOOTSTRAP_DEST=$HOME/.local/bin/mise
 set -euo pipefail
 
-MISE_BOOTSTRAP_VERSION="${MISE_BOOTSTRAP_VERSION:-v2026.11.8}"
+MISE_BOOTSTRAP_VERSION="${MISE_BOOTSTRAP_VERSION:-v2026.11.15}"
 MISE_BOOTSTRAP_DEST="${MISE_BOOTSTRAP_DEST:-$HOME/.local/bin/mise}"
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -21,17 +21,20 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$SCRIPT_DIR/lib/fetch.sh"
 
 FORCE=0
+PRINT_VERSION=0
 while [ "$#" -gt 0 ]; do
   case "$1" in
     --force | -f) FORCE=1 ;;
+    --print-version) PRINT_VERSION=1 ;;
     -h | --help)
       cat <<'EOF'
-usage: scripts/bootstrap-mise.sh [--force]
+usage: scripts/bootstrap-mise.sh [--force] [--print-version]
 
 Installs the pinned mise release to $HOME/.local/bin/mise after verifying the
 release checksum. --force reinstalls over an existing binary.
+--print-version prints the configured release version and exits.
 
-Overrides: MISE_BOOTSTRAP_VERSION (v2026.11.8), MISE_BOOTSTRAP_DEST.
+Overrides: MISE_BOOTSTRAP_VERSION (v2026.11.15), MISE_BOOTSTRAP_DEST.
 EOF
       exit 0
       ;;
@@ -46,11 +49,16 @@ done
 case "$MISE_BOOTSTRAP_VERSION" in
   v[0-9]*) ;;
   *)
-    printf 'error: MISE_BOOTSTRAP_VERSION must look like v2026.11.8 (got: %s)\n' \
+    printf 'error: MISE_BOOTSTRAP_VERSION must look like v2026.11.15 (got: %s)\n' \
       "$MISE_BOOTSTRAP_VERSION" >&2
     exit 2
     ;;
 esac
+
+if [ "$PRINT_VERSION" = 1 ]; then
+  printf '%s\n' "${MISE_BOOTSTRAP_VERSION#v}"
+  exit 0
+fi
 
 if [ -d "$MISE_BOOTSTRAP_DEST" ]; then
   printf 'error: destination is a directory: %s\n' "$MISE_BOOTSTRAP_DEST" >&2
