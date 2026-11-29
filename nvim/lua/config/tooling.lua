@@ -22,11 +22,13 @@ end
 -- The image consumes this list directly through the prepare Make target; do not
 -- maintain a second MasonInstall list in the Dockerfile.
 M.workspace_packages = {
+  "actionlint",
   "docker-compose-language-service",
   "dockerfile-language-server",
   "helm-ls",
   "json-lsp",
   "lua-language-server",
+  "mbake",
   "shellcheck",
   "shfmt",
   "stylua",

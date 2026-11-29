@@ -12,6 +12,7 @@ return {
         "json5",
         "jsonc",
         "lua",
+        "make",
         "markdown",
         "markdown_inline",
         "python",

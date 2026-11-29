@@ -8,12 +8,14 @@ return {
       opts.PATH = "append"
       local packages = tools.workspace and vim.deepcopy(tools.workspace_packages)
         or vim.list_extend(vim.deepcopy(opts.ensure_installed or {}), {
+          "actionlint",
           "docker-compose-language-service",
           "dockerfile-language-server",
           "eslint-lsp",
           "helm-ls",
           "json-lsp",
           "lua-language-server",
+          "mbake",
           "prettier",
           "pyright",
           "rust-analyzer",
