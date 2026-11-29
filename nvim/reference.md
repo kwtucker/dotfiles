@@ -20,6 +20,10 @@
 - `lua/plugins/go.lua` extends LazyVim's Go setup; the Go extra selects
   goimports followed by gofumpt. No global build tags or custom Go root policy
   are configured here.
+- `lua/plugins/linting.lua` runs Mason's `actionlint` only under
+  `.github/workflows/` and `mbake` on Makefiles; the YAML extra supplies
+  SchemaStore/yamlls completion. `lua/plugins/treesitter.lua` adds the `make`
+  parser.
 
 ## Environment variables
 
