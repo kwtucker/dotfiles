@@ -2561,6 +2561,7 @@ backend = "aqua:docker/cli"
 specifiers = ["29.10.1"]
 
 [tools."aqua:docker/cli"."platforms.linux-arm64"]
+checksum = "sha256:a38c8a9ef6d17bce07499bfd3a3688542274769dc3b4f75c06ea2705fe65053e"
 url = "https://download.docker.com/linux/static/stable/aarch64/docker-29.10.1.tgz"
 
 [tools."aqua:docker/cli"."platforms.linux-x64"]
@@ -2568,9 +2569,11 @@ checksum = "blake3:977db59fd9267cbac678d5ab768e7e1e418e31405ca7b35294d287a5c24fb
 url = "https://download.docker.com/linux/static/stable/x86_64/docker-29.10.1.tgz"
 
 [tools."aqua:docker/cli"."platforms.macos-arm64"]
+checksum = "sha256:c4fc3a3afe720b76a23d499a8f43d5b9774a09f7b85f1af75d9005b32a7b2cf4"
 url = "https://download.docker.com/mac/static/stable/aarch64/docker-29.10.1.tgz"
 
 [tools."aqua:docker/cli"."platforms.macos-x64"]
+checksum = "sha256:3dc940c19679e254a9d03930af5fa03aeff14b35200b0d5945e1b018eba60e7f"
 url = "https://download.docker.com/mac/static/stable/x86_64/docker-29.10.1.tgz"
 
 [[tools."aqua:fullstorydev/grpcurl"]]
