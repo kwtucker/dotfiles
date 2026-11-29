@@ -69,6 +69,8 @@ return {
   },
   -- Rustaceanvim manages its own LSP outside lspconfig, so disabling the server
   -- table alone would not enforce the workspace's Go/infra-only profile.
-  { "mrcjkb/rustaceanvim", optional = true, enabled = not tools.workspace },
+  -- Pin the branch: upstream renamed master to main, and lazy.nvim otherwise
+  -- follows each local clone's stale origin/HEAD.
+  { "mrcjkb/rustaceanvim", branch = "main", optional = true, enabled = not tools.workspace },
   { "Saecki/crates.nvim", optional = true, enabled = not tools.workspace },
 }
