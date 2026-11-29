@@ -114,6 +114,8 @@ macos-arm64 = { url = "https://opencode.ai/files/bin/{{version}}/opencode-darwin
 [settings]
 go.set_gobin = false
 not_found_auto_install = false
+# Updates are pinned in scripts/bootstrap-mise.sh, so hide mise's generic hint.
+disable_update_warning = true
 # Record exact versions, URLs, and checksums in mise.lock. `mise install`
 # refreshes it when this file changes, so commit both together.
 lockfile = true
