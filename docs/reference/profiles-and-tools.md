@@ -7,7 +7,7 @@ versions in [mise.toml](../../mise.toml), and ownership in [tools.mk](../../tool
 
 | Profile | Modules |
 | --- | --- |
-| `minimal` | `bin zsh tmux git tig fzf nvim agents opencode` |
+| `minimal` | `bin zsh tmux git tig fzf yazi nvim agents opencode` |
 | `dev` | `minimal` plus `golang bat ripgrep rust docker` |
 | `infra` | `dev` plus `kubernetes helm terraform psql sops whalebyte` |
 | `workstation` | `dev` plus `alacritty fonts` |
@@ -34,7 +34,7 @@ to inspect resolution without applying it.
 | Set | Selection / cleanup behavior |
 | --- | --- |
 | Base | Make, ShellCheck, shfmt; included everywhere, not removed by profile cleanup |
-| Explicit shared | Personal CLIs declared in `SHARED_TOOLS`; included everywhere, not removed by profile cleanup |
+| Explicit shared | General CLIs declared in `SHARED_TOOLS` (personal CLIs, socat); included everywhere, not removed by profile cleanup |
 | Module-owned | Included when the owning module is selected; eligible for profile cleanup |
 | Profile extras | Included for the selected profile; eligible for profile cleanup |
 | Unclassified | Included as shared, never auto-removed by profile cleanup; warned about by `make tools.check` |

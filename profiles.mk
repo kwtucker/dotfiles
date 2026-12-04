@@ -8,17 +8,17 @@
 # PROFILE selection precedence is documented in the root Makefile:
 #   PROFILE=<name> > DOTFILES_PROFILE > profile.local > full
 
-MINIMAL_MODULES := bin zsh tmux git tig fzf nvim agents opencode
+MINIMAL_MODULES := bin zsh tmux git tig fzf yazi nvim agents opencode
 DEV_MODULES := $(MINIMAL_MODULES) golang bat ripgrep rust docker
 INFRA_MODULES := $(DEV_MODULES) kubernetes helm terraform psql sops whalebyte
 WORKSTATION_MODULES := $(DEV_MODULES) alacritty fonts
 FULL_MODULES := \
 	bin zsh alacritty fzf tmux git tig golang kubernetes helm terraform docker \
-	bat nvim psql ripgrep fonts rust agents opencode sops whalebyte
+	bat nvim yazi psql ripgrep fonts rust agents opencode sops whalebyte
 
 PROFILE_NAMES := minimal dev infra workstation full
 
-PROFILE_DESCRIPTION_minimal := Shell, git, tmux, tig, fzf, editor, agents, OpenCode
+PROFILE_DESCRIPTION_minimal := Shell, git, tmux, tig, fzf, Yazi, editor, agents, OpenCode
 PROFILE_DESCRIPTION_dev := Minimal plus common language and development tools
 PROFILE_DESCRIPTION_infra := Dev plus Kubernetes, Terraform, Docker, psql, secrets
 PROFILE_DESCRIPTION_workstation := Dev plus Alacritty and Nerd Fonts

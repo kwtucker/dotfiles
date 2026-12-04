@@ -58,6 +58,7 @@ configuration, and cleanup effects.
 | [tig](tig/README.md) | Tig Git browser preferences |
 | [tmux](tmux/README.md) | Sessions, panes, terminal bindings, and TPM plugins |
 | [whalebyte](whalebyte/README.md) | Personal workspace and encrypted `wbs` vault |
+| [yazi](yazi/README.md) | Terminal file manager with fzf and a tmux floating pane |
 | [zsh](zsh/README.md) | Shell startup, environment, plugins, and prompt |
 
 ## Inspect without installing

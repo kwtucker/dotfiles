@@ -29,6 +29,7 @@ sessions with `tmux list-sessions` before any lifecycle/removal action.
 
 - Config link: `$XDG_CONFIG_HOME/tmux`.
 - Prefix: Control-Space, with Control-b unbound; see [prefix.conf](prefix.conf).
+- Prefix then `e`: open [Yazi](../yazi/README.md) at the active pane's directory.
 - Terminal type: `screen-256color`; default shell uses `$SHELL`.
 - TPM/plugins: `~/.tmux/plugins`; TPM pin in [Makefile](Makefile).
 - Local override: `~/.tmux.conf.local`, outside this checkout.

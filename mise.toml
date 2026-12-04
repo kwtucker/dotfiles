@@ -22,6 +22,10 @@ rust = "stable"
 tmux = "3.8"
 
 # ── Build tooling ─────────────────────────────────────────────────────────────
+# macOS ships Bash 3.2. A modern Bash on PATH serves interactive use and
+# `#!/usr/bin/env bash` scripts; the root Makefile keeps /bin/bash so bootstrap
+# works before mise exists, so repository scripts must stay 3.2-compatible.
+"conda:bash" = "5.3"
 # macOS ships GNU Make 3.81, which predates --output-sync: the parallel module
 # pass then falls back to interleaved output. mise provisions a modern GNU Make
 # here so Linux and macOS run `make all` identically.
@@ -38,6 +42,7 @@ shfmt = "3.14.1"
 
 # ── Neovim + shell tooling ────────────────────────────────────────────────────
 "aqua:neovim/neovim" = "0.12.6"
+"aqua:sxyazi/yazi" = "26.9.1"
 "github:junegunn/fzf" = "0.75.0"
 "aqua:BurntSushi/ripgrep" = "16.0.0"
 "aqua:sharkdp/fd" = "10.5.2"
@@ -61,6 +66,8 @@ shfmt = "3.14.1"
 # verified locked installs keep SLSA checking enabled.
 "aqua:getsops/sops" = { version = "3.13.3", slsa_signer_identity = "https://github.com/slsa-framework/slsa-github-generator/.github/workflows/generator_generic_slsa3.yml@refs/tags/v2.1.0", slsa_signer_issuer = "https://token.actions.githubusercontent.com" }
 "aqua:fullstorydev/grpcurl" = "1.9.4"
+# Upstream publishes source only; conda-forge provides Linux and macOS builds.
+"conda:socat" = "1.8.1.3"
 
 # ── Go tooling ────────────────────────────────────────────────────────────────
 # Prebuilt binaries where upstream publishes them; goimports and govulncheck

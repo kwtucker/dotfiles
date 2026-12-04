@@ -1,0 +1,5 @@
+[mgr]
+prepend_keymap = [
+  { on = "s", run = "search --via=fd --args='--no-ignore'", desc = "Search filenames, including ignored files" },
+  { on = "S", run = "search --via=rg --args='--no-ignore'", desc = "Search contents, including ignored files" },
+]

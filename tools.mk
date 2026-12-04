@@ -24,7 +24,7 @@ BASE_TOOLS := make shellcheck shfmt
 # Catalog tools with no module or profile owner. They install everywhere and are
 # never uninstalled by profile cleanup. Unclassified tools are also treated as
 # shared (with a warning from `make tools.check`).
-SHARED_TOOLS := github:kwtucker/temp-ssh-key github:kwtucker/vpn
+SHARED_TOOLS := github:kwtucker/temp-ssh-key github:kwtucker/vpn conda:socat conda:bash
 
 # ── Module ownership ──────────────────────────────────────────────────────────
 # Define every tracked module explicitly, including modules that own no tools, so
@@ -34,6 +34,7 @@ TOOLS_bin :=
 TOOLS_zsh := aqua:starship/starship
 TOOLS_alacritty :=
 TOOLS_fzf := github:junegunn/fzf aqua:sharkdp/fd aqua:sharkdp/bat
+TOOLS_yazi := aqua:sxyazi/yazi github:junegunn/fzf aqua:sharkdp/fd aqua:BurntSushi/ripgrep
 TOOLS_tmux := tmux
 TOOLS_git := aqua:jesseduffield/lazygit aqua:cli/cli conda:gnupg conda:pinentry
 TOOLS_tig := conda:tig
@@ -75,7 +76,7 @@ TOOLS_sops := aqua:getsops/sops aqua:FiloSottile/age
 TOOLS_whalebyte := aqua:FiloSottile/age aqua:jqlang/jq
 # Modules outside the active profile still declare their tools here so an
 # explicit `make tools.install MODULES=<module>` includes them.
-TOOLS_copilot := aqua:github/copilot-cli
+TOOLS_copilot := aqua:github/copilot-cli aqua:jqlang/jq
 
 # ── Profile extras ────────────────────────────────────────────────────────────
 # Install-scoped tools that do not belong to a configuration module. They are
