@@ -11,7 +11,8 @@ Avoid importing a new assertion/mocking framework just for the current task.
   observable results over coupling tests to private implementation details.
 - Use named table-driven subtests when cases share structure. Keep distinct tests
   for unrelated scenarios. Include inputs, expected results, and expected errors.
-- Check meaningful error identity/type with `errors.Is`/`errors.As`. Compare exact
+- Check meaningful error identity/type with `errors.Is`/`errors.AsType`
+  (`errors.As` only before Go 1.26). Compare exact
   error text only when that text is part of the contract. Failure messages should
   identify inputs, actual results, and expected results, in Go's conventional
   order: `Func(input) = got, want want`.

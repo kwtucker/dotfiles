@@ -52,7 +52,7 @@ Override Make-derived completion paths explicitly with
 | `git/gpg-agent.local.conf` | Earlier local-only agent config; not used by the current generator |
 | `zsh/local` | Machine-specific shell overrides; can contain secrets |
 | `~/.tmux.conf.local` | User tmux override outside the checkout |
-| `copilot/mcp-config.local.json` | Ignored legacy config; no longer installed or read by this module |
+| `copilot/mcp-config.local.json` | Machine-local Copilot MCP servers merged into `~/.copilot/mcp-config.json`; no secrets |
 
 Application-specific variables are documented in their module references:
 [Neovim](../../nvim/reference.md), [Git/GPG](../../git/reference.md), and

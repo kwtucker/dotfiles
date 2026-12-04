@@ -42,5 +42,5 @@ opencode/node_modules
 opencode/service.json
 
 copilot/settings.json.lock
-# Legacy machine-local MCP configuration; may contain credentials.
+# Machine-local MCP servers (no secrets); merged into ~/.copilot/mcp-config.json.
 copilot/mcp-config.local.json

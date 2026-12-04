@@ -20,8 +20,15 @@ To refresh the vendored commit skill deliberately:
 make -C agents sync-skills SKILL_SYNC_ARGS="--sha REPLACE_WITH_COMMIT"
 ```
 
-Review upstream changes and licensing before applying them. This changes
-tracked skill files; it is not a discovery check.
+To refresh the skills vendored from Matt Pocock's repository, follow
+[upstream/mattpocock-skills/UPSTREAM.md](upstream/mattpocock-skills/UPSTREAM.md):
+
+```sh
+make -C agents sync-mattpocock-skills SHA=REPLACE_WITH_FULL_COMMIT
+```
+
+Review upstream changes and licensing before applying them. These change
+tracked skill files; they are not discovery checks.
 
 ## Reference
 
@@ -31,6 +38,12 @@ tracked skill files; it is not a discovery check.
 | `skills/conventional-commits` | `~/.agents/skills/conventional-commits` |
 | `skills/go-development` | `~/.agents/skills/go-development` |
 | `skills/caveman` | `~/.agents/skills/caveman` |
+| `skills/<name>` for each skill in `MATTPOCOCK_SKILLS` | `~/.agents/skills/<name>` |
+
+The workflow skills from `mattpocock/skills` are listed with their pinned commit
+in [UPSTREAM.md](upstream/mattpocock-skills/UPSTREAM.md). Their issue tracker
+setting comes from `instructions/engineering.md` (GitHub issues read via `gh`)
+rather than per-repository setup files.
 
 `make agents.clean` removes only the exact managed links. It preserves the
 parent directory and other tools' skills. Read the [Makefile](Makefile) for the

@@ -1,13 +1,21 @@
 include ../env.mk
 
 AGENTS_HOME := $(HOME)/.agents
-LINKS := skills/conventional-commits skills/go-development skills/caveman instructions/engineering.md
 
-.PHONY: install clean sync-skills
+# Vendored from mattpocock/skills; keep in sync with upstream/mattpocock-skills.
+MATTPOCOCK_SKILLS := code-review codebase-design grill-me grilling implement \
+	improve-codebase-architecture retro tdd teach wait-what writing-for-agents
+
+SKILLS := conventional-commits go-development caveman $(MATTPOCOCK_SKILLS)
+INSTRUCTIONS := engineering.md
+
+LINKS := $(addprefix skills/,$(SKILLS)) $(addprefix instructions/,$(INSTRUCTIONS))
+
+.PHONY: install clean sync-skills sync-mattpocock-skills
 
 # Preflight every source and destination before making links. Preserve local files.
 install:
-	@for path in $(LINKS); do \
+	@set -e; for path in $(LINKS); do \
 		source="$(CURDIR)/$$path"; target="$(AGENTS_HOME)/$$path"; \
 		if [ -d "$$source" ]; then \
 			$(DOTFILES_LINK) preflight_dir "$$source" "$$target"; \
@@ -15,7 +23,7 @@ install:
 			$(DOTFILES_LINK) preflight_file "$$source" "$$target"; \
 		fi; \
 	done
-	@for path in $(LINKS); do \
+	@set -e; for path in $(LINKS); do \
 		source="$(CURDIR)/$$path"; target="$(AGENTS_HOME)/$$path"; \
 		if [ -d "$$source" ]; then \
 			$(DOTFILES_LINK) link_dir "$$source" "$$target"; \
@@ -39,3 +47,9 @@ SKILL_SYNC_ARGS ?=
 
 sync-skills:
 	@bash ./skills/conventional-commits/sync.sh $(SKILL_SYNC_ARGS)
+
+# Requires a full commit: make -C agents sync-mattpocock-skills SHA=<sha>
+SHA ?=
+
+sync-mattpocock-skills:
+	@bash ./upstream/mattpocock-skills/sync.sh --sha "$(SHA)"

@@ -1,13 +1,13 @@
 include ../env.mk
 
 COPILOT_HOME ?= $(HOME)/.copilot
+export COPILOT_HOME
 
-# Link the tracked global MCP configuration; project-specific servers stay local.
 # source:destination — source relative to this directory, destination relative to
-# $(COPILOT_HOME).
+# $(COPILOT_HOME). mcp-config.json is installed by mcp-config.sh: a link to the
+# tracked file, or a merge with the ignored mcp-config.local.json when present.
 LINKS := \
 	settings.json:settings.json \
-	mcp-config.json:mcp-config.json \
 	instructions/engineering.instructions.md:instructions/engineering.instructions.md
 
 .PHONY: install clean
@@ -18,13 +18,15 @@ install:
 		src="$(CURDIR)/$${pair%%:*}"; dest="$(COPILOT_HOME)/$${pair##*:}"; \
 		$(DOTFILES_LINK) preflight_file "$$src" "$$dest"; \
 	done
+	@bash ./mcp-config.sh preflight
 	@set -e; for pair in $(LINKS); do \
 		src="$(CURDIR)/$${pair%%:*}"; dest="$(COPILOT_HOME)/$${pair##*:}"; \
 		$(DOTFILES_LINK) link_file "$$src" "$$dest"; \
 	done
+	@bash ./mcp-config.sh install
 	@echo "Copilot configuration and shared engineering instructions installed."
 
-# Remove only links into this checkout, including legacy local-config links.
+# Remove only links into this checkout and an unchanged generated MCP config.
 clean:
 	@set -e; for pair in $(LINKS); do \
 		dest="$(COPILOT_HOME)/$${pair##*:}"; \
@@ -34,3 +36,4 @@ clean:
 			esac; \
 		fi; \
 	done
+	@bash ./mcp-config.sh clean

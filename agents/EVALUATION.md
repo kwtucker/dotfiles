@@ -23,6 +23,17 @@ outside this dotfiles checkout; remove them afterward. Do not add a test suite h
   documented; verify instruction behavior in the installed app rather than assuming
   every CLI preference or instruction source applies to Desktop.
 
+## How-to check vendored workflow skills
+
+- Confirm each vendored skill appears once in `/skills list` (Copilot) and in the
+  OpenCode skill list, resolving under `~/.agents/skills`. A same-named copy in
+  `~/.copilot/skills` makes the source ambiguous; remove unmanaged duplicates.
+- Manual-only skills (`disable-model-invocation: true`, for example `grill-me`,
+  `implement`, `teach`, `wait-what`) must run only when invoked: `/name` in
+  Copilot, `@name` in OpenCode. General requests must not activate them.
+- Invoke `grill-me` in a disposable repository and confirm it loads `grilling`
+  and writes no files. These checks require model sessions.
+
 ## How-to evaluate representative tasks
 
 Use a disposable checkout or a scratch Go module, never a production environment.

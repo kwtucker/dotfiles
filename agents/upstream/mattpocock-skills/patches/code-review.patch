@@ -1,0 +1,20 @@
+--- a/code-review/SKILL.md
++++ b/code-review/SKILL.md
+@@ -68,7 +68,7 @@
+ **Spec sub-agent prompt** should include:
+ 
+ - Both diff commands and the commit list.
+-- The path or fetched contents of the spec.
++- The path or fetched contents of the spec, plus any decisions the user stated directly. Pass only the user's own requirements: changes adopted from an earlier review round are diff content for this axis to judge, not spec.
+ - The brief: "Report: (a) requirements the spec asked for that are missing or partial; (b) behaviour in the diff that wasn't asked for (scope creep); (c) requirements that look implemented but where the implementation looks wrong. Quote the spec line for each finding. Under 400 words."
+ 
+ If the spec is missing, skip the Spec sub-agent and note this in the final report.
+@@ -77,6 +77,8 @@
+ 
+ Present the two reports under `## Standards` and `## Spec` headings, verbatim or lightly cleaned. Do **not** merge or rerank findings, because the two axes are deliberately separate (see _Why two axes_).
+ 
++Tag each Standards finding with its **scope** against the spec: _in scope_ when fixing it changes only what the spec already asks this diff to change, or _follow-up_ when fixing it reaches into code or modules the spec doesn't cover. Recommend a fix for in-scope findings and an issue for follow-ups, so a review round never grows the change beyond its spec.
++
+ End with a one-line summary: total findings per axis, and the worst issue _within each axis_ (if any). Don't pick a single winner across axes: that's the reranking the separation exists to prevent.
+ 
+ ## Why two axes

@@ -5,8 +5,8 @@
 - Vendored files:
   - `SKILL.md` ← upstream `SKILL.md` (adapted: `name: commit` → `name: conventional-commits`, dropped Claude-only `user-invocable: true`, appended Reference section)
   - `references/specification.md` ← upstream `references/specification.md` (verbatim)
-- Vendored at: 2026-09-25
-- Upstream commit SHA at vendor time: `9ac80a2b7637d35b10c00825703a4a7b48de16e0` (HEAD of main)
+- Vendored at: 2026-12-04
+- Upstream commit SHA at vendor time: `f33934c2940cee9e76ddd622e65fed324e4bf30e` (HEAD of main)
 
 ## Upgrading
 

@@ -79,12 +79,11 @@ For each commit in the approved plan, in order:
 
 1. Stage exactly the listed files: `git add <file> [<file> ...]`
 2. Verify staged diff looks correct: `git diff --cached --stat`
-3. Create the commit using a HEREDOC to avoid shell quoting issues:
+3. Create the commit using a HEREDOC passed on stdin:
    ```bash
-   git commit -m "$(cat <<'EOF'
+   git commit -F - <<'EOF'
    <message>
    EOF
-   )"
    ```
 4. Report success and move to the next commit.
 

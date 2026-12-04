@@ -98,8 +98,11 @@ unrelated code solely to enforce them.
 - Return zero values with a non-nil error, never a partly filled result.
 - Add useful context, and avoid duplicate log-and-return handling.
 - Wrap deliberately: use `%w` only when callers should match the cause with
-  `errors.Is` or `errors.As`, and `%v` to hide it. Wrapping also exposes the
+  `errors.Is` or `errors.AsType`, and `%v` to hide it. Wrapping also exposes the
   cause to status inspection, which can change how callers classify the error.
+- When the module's Go version is 1.26 or later, match error types with
+  `if target, ok := errors.AsType[*T](err); ok`, not `errors.As` with a
+  pre-declared target variable. Use `errors.As` only for older modules.
 - Write error strings in lowercase without trailing punctuation, since callers
   wrap them.
 
@@ -182,6 +185,8 @@ Read the full diff and check:
 - Names match their contracts, and `bool` arguments are clear at the call site.
 - No `else` follows an exiting branch.
 - Errors are wrapped deliberately and none are silently discarded.
+- New or changed code uses `errors.AsType`, not `errors.As`, when the module's
+  Go version is 1.26 or later.
 - Declarations follow the file layout above.
 - Comments still match the code.
 - `git diff --check` passes in Git repositories.
