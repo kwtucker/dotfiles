@@ -25,9 +25,14 @@ Tool ownership includes LazyGit, GitHub CLI, GnuPG, and Pinentry; see
 
 Inspect [config](config) for exact definitions. `st` shows short status; `br`
 lists branches; `co` switches checkouts; `cb` fuzzy-selects a branch through fzf.
-`pt` fetches and prunes refs/tags. `cm` stages all changes then commits; `wip`
-can amend; `amend` changes the last commit. These are mutating conveniences,
-not safety or Conventional Commit enforcement.
+`cm` stages all changes then commits; `wip` can amend; `amend` changes the last
+commit. These are mutating conveniences, not safety or Conventional Commit
+enforcement.
+
+`tidy-branches` fetches, lists local branches whose upstream was deleted (with
+their SHAs), and force-deletes them after a `y` confirmation. It skips a branch
+that changed since it was listed or is checked out in a worktree, and exits
+nonzero if it skipped any. Restore a branch with `git branch <name> <sha>`.
 
 The default initial branch is `main`. Fetch/tag pruning is enabled. The merge
 tool command expects VS Code's `code` executable, not installed by this module.

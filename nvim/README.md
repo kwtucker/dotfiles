@@ -12,9 +12,9 @@ It can install/prune the OpenCode CLI, so this is not a link-only command.
 Conflicts are refused rather than replaced. Opening the editor can bootstrap
 missing plugins/tools; it is not a write-free installation check.
 
-- [Maintain plugins and editor tools](how-to.md)
-- [Look up mappings, variables, and maintenance commands](reference.md)
-- [Understand the editor/tooling design](explanation.md)
+- [Maintain plugins and editor tools](./how-to.md)
+- [Look up mappings, variables, and maintenance commands](./reference.md)
+- [Understand the editor/tooling design](./explanation.md)
 
 ## AI chat
 

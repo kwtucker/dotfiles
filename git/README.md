@@ -8,8 +8,9 @@ tracked configuration.
 ## Choose your task
 
 - [Install config or set an identity](how-to.md#configure-an-identity)
-- [Generate and copy a signing key](how-to.md#generate-and-copy-a-signing-key)
-- [Enable signing for one repository](how-to.md#enable-signing-for-one-repository)
+- [Generate and copy an OpenPGP signing key](how-to.md#generate-and-copy-a-signing-key)
+- [Enable OpenPGP signing for one repository](how-to.md#enable-signing-for-one-repository)
+- [Set up SSH signing](how-to.md#generate-and-copy-an-ssh-signing-key)
 - [Repair a passphrase prompt](how-to.md#repair-a-passphrase-prompt)
 - [Look up aliases, paths, and cleanup](reference.md)
 

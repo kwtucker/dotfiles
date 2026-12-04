@@ -1,8 +1,8 @@
 [include]
-	path = ~/.config/git/config.local
+  path = ~/.config/git/config.local
 
 [core]
-	excludesFile = ~/.config/git/ignore
+  excludesFile = ~/.config/git/ignore
   autocrlf = input
   whitespace = trailing-space,space-before-tab
 
@@ -18,11 +18,40 @@
         b=$(git for-each-ref --format='%(refname:short)' refs/heads refs/remotes | sed 's#^origin/##' | sort -u | fzf) && \
         [ -n \"$b\" ] && git checkout \"$b\"; \
         }; f"
-  pt = fetch --prune --prune-tags
-  sort = "!f() { git tag -l \"$@\" | sort -V; }; f"
+  sort-tags = "!f() { git tag -l \"$@\" | sort -V; }; f"
   st = status -sb
   wip = "!f() { git add -A && (git commit -m 'WIP' || git commit --amend -m 'WIP'); }; f"
   amend = commit --amend --no-edit
+  tidy-branches = "!f() { \
+      git fetch --prune || return 1; \
+      branches=$(git for-each-ref \
+          --format='%(if:equals=[gone])%(upstream:track)%(then)%(refname:short) %(objectname)%(end)' \
+          refs/heads) || return 1; \
+      branches=$(printf '%s\\n' \"$branches\" | grep -v '^$' || true); \
+      if [ -z \"$branches\" ]; then \
+          echo 'No gone branches.'; \
+          return 0; \
+      fi; \
+      echo 'Branches with deleted upstreams (branch SHA):'; \
+      printf '%s\\n' \"$branches\"; \
+      printf 'Force-delete these branches? [y/N] '; \
+      read -r ans || return 1; \
+      [ \"$ans\" = y ] || return 0; \
+      set -f; \
+      set -- $branches; \
+      status=0; \
+      while [ $# -ge 2 ]; do \
+          branch=$1; sha=$2; shift 2; \
+          current=$(git rev-parse --verify --quiet \"refs/heads/$branch\") || current=; \
+          if [ \"$current\" != \"$sha\" ]; then \
+              echo \"Skipping $branch: it changed since it was listed.\"; \
+              status=1; \
+              continue; \
+          fi; \
+          git branch -D \"$branch\" || status=1; \
+      done; \
+      return $status; \
+  }; f"
 
 [fetch]
   prune = true
@@ -31,7 +60,7 @@
 [push]
   default = simple
 
-# HTTPS fetch auth (pairs with pushInsteadOf above): in-memory cache, no
+# HTTPS fetch auth (pairs with pushInsteadOf below): in-memory cache, no
 # secrets touch disk, nothing to configure per-machine. Override in
 # config.local with libsecret (GNOME) or Git Credential Manager when
 # available — helpers are tried in order until one answers. Harmless in
@@ -48,7 +77,7 @@
 # Fetch stays HTTPS everywhere so keyless environments (containers, CI) can
 # clone anonymously. Only PUSH is forced through SSH (laptops have keys).
 # For private-repo fetches over HTTPS you need a credential helper — see
-# [credential] below and git/config.local.example. Changed from
+# [credential] above and git/config.local.example. Changed from
 # `insteadOf` on 2026-09-15: the global fetch rewrite broke every
 # github.com clone where no SSH keys exist (containers, CI).
 [url "git@github.com:"]
@@ -56,6 +85,6 @@
 
 # GitHub — both HTTPS and SSH remotes
 [includeIf "hasconfig:remote.*.url:https://github.com/**"]
-    path = ~/.config/git/config.github
+  path = ~/.config/git/config.github
 [includeIf "hasconfig:remote.*.url:git@github.com:*/**"]
-    path = ~/.config/git/config.github
+  path = ~/.config/git/config.github

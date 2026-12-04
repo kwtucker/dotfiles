@@ -1,5 +1,5 @@
 # Catppuccin for Alacritty
 
-Flavour files from [catppuccin/alacritty](https://github.com/catppuccin/alacritty).
-Only the flavours in use are kept here: `frappe` (active, imported by
-`../alacritty.toml`) and `mocha` (dark alternate — swap the import to use it).
+[`catppuccin-frappe.toml`](catppuccin-frappe.toml) comes from
+[catppuccin/alacritty](https://github.com/catppuccin/alacritty) and is imported
+by [`alacritty.toml`](../alacritty.toml).

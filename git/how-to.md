@@ -64,8 +64,8 @@ securely using GPG's own guidance; public-key export is not a private-key backup
 
 ## Enable signing for one repository
 
-Run these commands **inside the intended repository**, using the chosen key's
-full fingerprint:
+For OpenPGP signing, run these commands **inside the intended repository**,
+using the chosen key's full fingerprint:
 
 ```sh
 git config --local user.signingkey REPLACE_WITH_FINGERPRINT
@@ -83,6 +83,50 @@ Inspect an existing signed commit with `git log -1 --show-signature`. Local
 verification and a platform's “Verified” label are different checks; the
 platform also needs the public key and matching verified email.
 
+## Generate and copy an SSH signing key
+
+Generate a dedicated Ed25519 key for signing. Replace `you@example.com` with
+your commit email. Choose a different filename if this key already exists, and
+set a passphrase when prompted.
+
+```sh
+mkdir -p -m 700 "$HOME/.ssh"
+ssh-keygen -t ed25519 -C "you@example.com" -f "$HOME/.ssh/id_ed25519_git_signing"
+```
+
+Copy only the `.pub` file. Run the command for your clipboard:
+
+```sh
+# macOS
+pbcopy < "$HOME/.ssh/id_ed25519_git_signing.pub"
+
+# Linux (Wayland)
+wl-copy < "$HOME/.ssh/id_ed25519_git_signing.pub"
+
+# Linux (X11)
+xclip -selection clipboard < "$HOME/.ssh/id_ed25519_git_signing.pub"
+```
+
+Without a clipboard tool, print the public key with
+`cat "$HOME/.ssh/id_ed25519_git_signing.pub"` and copy the full line. On GitHub,
+go to **Settings → SSH and GPG keys → New SSH key**, choose **Signing Key**, and
+paste it there. The file without `.pub` is the private key; keep it on your machine.
+
+To enable SSH signing, run these commands inside the intended repository. Git
+uses the local private key file to sign; SSH access for fetch and push is configured
+separately.
+
+```sh
+git config --local gpg.format ssh
+git config --local user.signingkey "$HOME/.ssh/id_ed25519_git_signing"
+git config --local commit.gpgsign true
+```
+
+For machine-wide or account-specific defaults, put the same settings in the
+appropriate ignored identity file described in `git/config.local.example`.
+GitHub verifies against the uploaded signing key. Local verification uses a
+separate trust file configured via `gpg.ssh.allowedSignersFile`.
+
 ## Repair a passphrase prompt
 
 In the terminal/pane where you will use GPG:
@@ -90,6 +134,9 @@ In the terminal/pane where you will use GPG:
 ```sh
 export GPG_TTY="$(tty)"
 gpg-connect-agent updatestartuptty /bye
+printf 'signing test\n' | gpg --local-user "$(git config --get user.signingkey)" --detach-sign --output - >/dev/null
+```sh
+```
 ```
 
 The generated config uses `pinentry-tty`, a plain-text prompt rather than a
