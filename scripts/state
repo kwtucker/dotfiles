@@ -602,8 +602,8 @@ doctor_mise() {
   else
     __repo_dir_real="$(cd "$DOTFILES_ROOT" && pwd -P)"
     __trust="$(cd "$DOTFILES_ROOT" && mise trust --show 2>/dev/null || true)"
-    if printf '%s\n' "$__trust" | grep -Fxq "$__repo_dir_real/mise.toml: trusted" ||
-      printf '%s\n' "$__trust" | grep -Fxq "$__repo_dir_real: trusted"; then
+    if grep -Fxq "$__repo_dir_real/mise.toml: trusted" <<<"$__trust" ||
+      grep -Fxq "$__repo_dir_real: trusted" <<<"$__trust"; then
       record_result PASS "mise.trust" "repository mise.toml is trusted"
     else
       record_result WARN "mise.trust" "repository mise.toml is not listed as trusted" \
