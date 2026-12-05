@@ -12,7 +12,7 @@ tracked configuration.
 - [Enable OpenPGP signing for one repository](how-to.md#enable-signing-for-one-repository)
 - [Set up SSH signing](how-to.md#generate-and-copy-an-ssh-signing-key)
 - [Repair a passphrase prompt](how-to.md#repair-a-passphrase-prompt)
-- [Look up aliases, paths, and cleanup](reference.md)
+- [Look up aliases, paths, and cleanup](./reference.md)
 
 ## Explanation: identity is not authentication
 

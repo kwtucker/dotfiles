@@ -4,9 +4,9 @@ Personal workspace directories and the `wbs` encrypted JSON secrets CLI.
 The module is included in `infra` and `full`; its actual data and secrets remain
 local under `~/.whalebyte`, not in this public checkout.
 
-- [Create, use, back up, or migrate a vault](how-to.md)
-- [Look up commands, paths, and overrides](reference.md)
-- [Understand encryption and security limits](explanation.md)
+- [Create, use, back up, or migrate a vault](./how-to.md)
+- [Look up commands, paths, and overrides](./reference.md)
+- [Understand encryption and security limits](./explanation.md)
 
 ## How-to install the module
 
