@@ -14,7 +14,7 @@
 go = "1.27"
 node = "26"     # required by Mason (LSP installer inside neovim)
 python = "3.15"
-uv = "0.13.12"
+uv = "0.13.13"
 ruff = "0.17.6"
 # Rust tracks the upstream `stable` channel and is intentionally not reproducible
 # from this file. Add a project `rust-toolchain.toml` when an exact compiler matters.
@@ -32,8 +32,8 @@ tmux = "3.8"
 make = "4"
 
 # ── Kubernetes / Infra ────────────────────────────────────────────────────────
-kubectl = "1.37.3"
-helm = "4.3.2"
+kubectl = "1.37.4"
+helm = "4.3.3"
 terraform = "1.17.3"
 
 # ── Linting ───────────────────────────────────────────────────────────────────
@@ -56,7 +56,7 @@ shfmt = "3.15.0"
 # GnuPG and terminal passphrase prompts for Git commit signing.
 "conda:gnupg" = "2.5.24"
 "conda:pinentry" = "1.3.3"
-"aqua:starship/starship" = "1.27.0"
+"aqua:starship/starship" = "1.28.0"
 "aqua:docker/cli" = "29.10.1"
 "cargo:stylua" = "2.6.0"
 "aqua:jqlang/jq" = "1.8.2"
@@ -74,7 +74,7 @@ shfmt = "3.15.0"
 # have no release assets, so they build via `go install` (go: backend).
 # staticcheck releases are date-based (2026.2.2 is module v0.8.2).
 "aqua:mvdan/gofumpt" = "0.12.0"
-"github:dominikh/go-tools" = "2026.2.2"          # staticcheck
+"github:dominikh/go-tools" = "2026.2.2"           # staticcheck
 "go:golang.org/x/tools/cmd/goimports" = "0.53.0"
 "go:golang.org/x/vuln/cmd/govulncheck" = "1.10.0"
 
@@ -90,7 +90,7 @@ shfmt = "3.15.0"
 "go:golang.org/x/tools/gopls" = "0.24.0"
 "aqua:hashicorp/terraform-ls" = "0.39.1"
 "aqua:terraform-linters/tflint" = "0.66.0"
-"github:golangci/golangci-lint" = "2.15.0"
+"github:golangci/golangci-lint" = "2.16.0"
 "aqua:terraform-docs/terraform-docs" = "0.25.1"
 "aqua:charmbracelet/vhs" = "2.0.0"
 # Conda provides macOS builds; upstream/Aqua only distribute Linux and Windows.
@@ -101,25 +101,25 @@ shfmt = "3.15.0"
 # CLI only; the Copilot Desktop app is installed separately. MCP and skills are
 # shared with Desktop via the user configuration, not a second tool install.
 [tools."aqua:github/copilot-cli"]
-version = "1.0.120"
+version = "1.0.124"
 
 # opencode v2 ships from opencode.ai rather than GitHub releases, so it needs
 # mise's http backend. Pin the exact CLI release: upstream publishes no checksum
 # sidecars, so a floating 2.x selector would reuse stale digests on minor bumps.
 # Client-side only.
 [tools."http:opencode"]
-version = "2.4.2"
+version = "2.5.1"
 version_list_url = "https://opencode.ai/update/api/latest/cli/npm"
 version_json_path = ".version"
 
 # Upstream publishes no checksum sidecars. These SHA-256 digests are computed
-# from the 2.4.2 artifacts (`curl -fsSL <url> | sha256sum`); replace all four
+# from the 2.5.1 artifacts (`curl -fsSL <url> | sha256sum`); replace all four
 # when bumping `version`. The lockfile records the same values.
 [tools."http:opencode".platforms]
-linux-x64 = { url = "https://opencode.ai/files/bin/{{version}}/opencode-linux-x64.tar.gz", checksum = "sha256:452912288f934d1771bd5bd0d8611ba3a6adc3db3ac3333c37facf373770ba66" }
-linux-arm64 = { url = "https://opencode.ai/files/bin/{{version}}/opencode-linux-arm64.tar.gz", checksum = "sha256:bf8d18dde87224629341ff398e76c7c17216b9b406affc728b6c1a5c136abf93" }
-macos-x64 = { url = "https://opencode.ai/files/bin/{{version}}/opencode-darwin-x64.zip", checksum = "sha256:ea4204a75602ce4f1d2121c781a15fa3af6d1c4285cf8b6ae81f61a76deca2a2" }
-macos-arm64 = { url = "https://opencode.ai/files/bin/{{version}}/opencode-darwin-arm64.zip", checksum = "sha256:d5a8c9fb4b121ebd531d9369d7ba6ce8af91c9d4d51d6685dbb4e0c7224fa5f3" }
+linux-x64 = { url = "https://opencode.ai/files/bin/{{version}}/opencode-linux-x64.tar.gz", checksum = "sha256:44fb9fb3de611c98ea42a1f5b5fc016952044f69afafd392b86f867b64291def" }
+linux-arm64 = { url = "https://opencode.ai/files/bin/{{version}}/opencode-linux-arm64.tar.gz", checksum = "sha256:6afc1b953127381518082622e338aec53d4f11f4840d99c3123e3b8845f23372" }
+macos-x64 = { url = "https://opencode.ai/files/bin/{{version}}/opencode-darwin-x64.zip", checksum = "sha256:efc0f085c91830c1de26c9022b1e0f4e620695a66f0ff4dc6070afa0236d14a2" }
+macos-arm64 = { url = "https://opencode.ai/files/bin/{{version}}/opencode-darwin-arm64.zip", checksum = "sha256:f24bb17c7176a9064827b5098d953583aed4df89b01432ae99abfe3e6068e5ca" }
 
 [settings]
 go.set_gobin = false
