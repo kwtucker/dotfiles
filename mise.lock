@@ -4373,6 +4373,35 @@ checksum = "sha256:2f27ddb1066246bb0124e42b04eb986b2475bb9d1a64a8245d3d20bd5b98f
 url = "https://github.com/kwtucker/vpn/releases/download/v0.1.4/vpn_0.1.4_darwin_amd64.tar.gz"
 url_api = "https://api.github.com/repos/kwtucker/vpn/releases/assets/780024764"
 provenance = "github-attestations"
+[[tools."github:zsa/zapp"]]
+version = "1.2.1"
+backend = "github:zsa/zapp"
+specifiers = ["1.2.1"]
+
+[tools."github:zsa/zapp"."platforms.linux-arm64"]
+checksum = "sha256:242303118b0b06571f3c29c6960763e50c561d555b1addad9cdc9f82bba835d2"
+url = "https://github.com/zsa/zapp/releases/download/v1.2.1/zapp-linux-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/zsa/zapp/releases/assets/831536985"
+provenance = "github-attestations"
+
+[tools."github:zsa/zapp"."platforms.linux-x64"]
+checksum = "sha256:648e73279763981abbe605f92ee7bf13b04dcce57a8acc33254a9d722d6c9f52"
+url = "https://github.com/zsa/zapp/releases/download/v1.2.1/zapp-linux-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/zsa/zapp/releases/assets/831536982"
+provenance = "github-attestations"
+
+[tools."github:zsa/zapp"."platforms.macos-arm64"]
+checksum = "sha256:6dc27494e486ab5434dfc8d1f1fcb475b9800c080c0630bc681cecbc2fc87692"
+url = "https://github.com/zsa/zapp/releases/download/v1.2.1/zapp-macos-aarch64.tar.gz"
+url_api = "https://api.github.com/repos/zsa/zapp/releases/assets/831536983"
+provenance = "github-attestations"
+
+[tools."github:zsa/zapp"."platforms.macos-x64"]
+checksum = "sha256:7405e7236f3cb5d9effa1a1e691498cade3ed7fc83d1832f24d84b72eb904fca"
+url = "https://github.com/zsa/zapp/releases/download/v1.2.1/zapp-macos-x86_64.tar.gz"
+url_api = "https://api.github.com/repos/zsa/zapp/releases/assets/831536990"
+provenance = "github-attestations"
+
 
 [[tools.go]]
 version = "1.27.4"

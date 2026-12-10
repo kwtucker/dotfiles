@@ -84,7 +84,7 @@ TOOLS_copilot := aqua:github/copilot-cli aqua:jqlang/jq
 PROFILE_TOOLS_minimal :=
 PROFILE_TOOLS_dev :=
 PROFILE_TOOLS_infra :=
-PROFILE_TOOLS_workstation := aqua:charmbracelet/vhs conda:ttyd conda:ffmpeg
+PROFILE_TOOLS_workstation := aqua:charmbracelet/vhs conda:ttyd conda:ffmpeg github:zsa/zapp
 PROFILE_TOOLS_full := $(PROFILE_TOOLS_workstation) conda:libqrencode conda:graphviz
 
 # ── Derived sets ──────────────────────────────────────────────────────────────

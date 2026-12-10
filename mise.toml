@@ -81,6 +81,9 @@ shfmt = "3.15.0"
 # ── Personal tools ────────────────────────────────────────────────────────────
 "github:kwtucker/temp-ssh-key" = "0.3.1"
 "github:kwtucker/vpn" = "0.1.4"
+# ZSA keyboard firmware flasher. Hardware-bound, so it lives in the workstation
+# profile only. Linux needs the upstream udev rules installed separately.
+"github:zsa/zapp" = "1.2.1"
 
 # ── LSP servers ───────────────────────────────────────────────────────────────
 "aqua:artempyanykh/marksman" = "2026-02-08"
