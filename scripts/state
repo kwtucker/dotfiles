@@ -975,6 +975,19 @@ doctor_artifacts() {
     fi
   fi
 
+  if module_enabled macos && command -v defaults >/dev/null 2>&1; then
+    if __out="$(cd "$DOTFILES_ROOT/macos" && make -s --no-print-directory check 2>/dev/null)"; then
+      record_result PASS "artifacts.macos" "$__out"
+    elif [ -z "$__out" ]; then
+      record_result WARN "artifacts.macos" "cannot compare macOS defaults" "make -C macos check"
+    else
+      __drift="$(printf '%s\n' "$__out" | grep -c .)"
+      record_result WARN "artifacts.macos" \
+        "$__drift default(s) drifted: $(printf '%s\n' "$__out" | head -n 3 | paste -sd ';' -)" \
+        "make macos  # details: make -C macos check"
+    fi
+  fi
+
   if module_enabled tmux; then
     if [ -d "$HOME/.tmux/plugins/tpm" ]; then
       record_result PASS "artifacts.tpm" "$HOME/.tmux/plugins/tpm"

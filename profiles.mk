@@ -8,13 +8,21 @@
 # PROFILE selection precedence is documented in the root Makefile:
 #   PROFILE=<name> > DOTFILES_PROFILE > profile.local > full
 
+# macOS-only modules join desktop profiles on Darwin; OS comes from platform.mk.
+ifeq ($(OS),Darwin)
+MACOS_MODULES := macos
+else
+MACOS_MODULES :=
+endif
+
 MINIMAL_MODULES := bin zsh tmux git tig fzf yazi nvim agents opencode
 DEV_MODULES := $(MINIMAL_MODULES) golang bat ripgrep rust docker
 INFRA_MODULES := $(DEV_MODULES) kubernetes helm terraform psql sops whalebyte
-WORKSTATION_MODULES := $(DEV_MODULES) alacritty fonts
+WORKSTATION_MODULES := $(DEV_MODULES) alacritty fonts $(MACOS_MODULES)
 FULL_MODULES := \
 	bin zsh alacritty fzf tmux git tig golang kubernetes helm terraform docker \
-	bat nvim yazi psql ripgrep fonts rust agents opencode sops whalebyte
+	bat nvim yazi psql ripgrep fonts rust agents opencode sops whalebyte \
+	$(MACOS_MODULES)
 
 PROFILE_NAMES := minimal dev infra workstation full
 

@@ -10,7 +10,7 @@ versions in [mise.toml](../../mise.toml), and ownership in [tools.mk](../../tool
 | `minimal` | `bin zsh tmux git tig fzf yazi nvim agents opencode` |
 | `dev` | `minimal` plus `golang bat ripgrep rust docker` |
 | `infra` | `dev` plus `kubernetes helm terraform psql sops whalebyte` |
-| `workstation` | `dev` plus `alacritty fonts` |
+| `workstation` | `dev` plus `alacritty fonts`, and `macos` on macOS |
 | `full` | Union of `infra` and `workstation`; default |
 
 `copilot` is available but not in the tracked profiles.

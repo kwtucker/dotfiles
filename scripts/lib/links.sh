@@ -43,6 +43,9 @@ build_expected_links() {
       fonts)
         # Fonts are copied into FONT_DIR, not linked.
         ;;
+      macos)
+        # macOS preferences are written with `defaults`, not linked.
+        ;;
       agents)
         # agents/ links each skill directory and the shared instructions.
         for __dir in "$DOTFILES_ROOT/agents/skills"/*; do

@@ -4373,6 +4373,35 @@ url = "https://github.com/kwtucker/vpn/releases/download/v0.1.4/vpn_0.1.4_darwin
 url_api = "https://api.github.com/repos/kwtucker/vpn/releases/assets/780024764"
 provenance = "github-attestations"
 
+[[tools."github:vi/websocat"]]
+version = "1.14.2"
+backend = "github:vi/websocat"
+specifiers = ["1.14.2"]
+
+[tools."github:vi/websocat"."platforms.linux-arm64"]
+checksum = "sha256:cdd6b0bee24c81c537cb9ef257b433625355e0bbe002235f8df1e70acbd2c1dd"
+checksum_source = "mise-versions"
+url = "https://github.com/vi/websocat/releases/download/v1.14.2/websocat.aarch64-unknown-linux-musl"
+url_api = "https://api.github.com/repos/vi/websocat/releases/assets/737500109"
+
+[tools."github:vi/websocat"."platforms.linux-x64"]
+checksum = "sha256:cd26f92cb507f620e2d54fe6e126f4dc191f3eee90f2b53bccf07eac0645ec84"
+checksum_source = "mise-versions"
+url = "https://github.com/vi/websocat/releases/download/v1.14.2/websocat.x86_64-unknown-linux-musl"
+url_api = "https://api.github.com/repos/vi/websocat/releases/assets/737501071"
+
+[tools."github:vi/websocat"."platforms.macos-arm64"]
+checksum = "sha256:c11a379994e7cf7f14c8e5575de1667eeb64c31bacb0aea97b13a7704502384a"
+checksum_source = "mise-versions"
+url = "https://github.com/vi/websocat/releases/download/v1.14.2/websocat.aarch64-apple-darwin"
+url_api = "https://api.github.com/repos/vi/websocat/releases/assets/737500759"
+
+[tools."github:vi/websocat"."platforms.macos-x64"]
+checksum = "sha256:220b2706d32b1b87d4aa5dc2f50741032874754658aaaac914738c4aad10be9c"
+checksum_source = "mise-versions"
+url = "https://github.com/vi/websocat/releases/download/v1.14.2/websocat.x86_64-apple-darwin"
+url_api = "https://api.github.com/repos/vi/websocat/releases/assets/737500855"
+
 [[tools."github:zsa/zapp"]]
 version = "1.2.1"
 backend = "github:zsa/zapp"

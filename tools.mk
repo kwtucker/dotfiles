@@ -24,7 +24,7 @@ BASE_TOOLS := make shellcheck shfmt
 # Catalog tools with no module or profile owner. They install everywhere and are
 # never uninstalled by profile cleanup. Unclassified tools are also treated as
 # shared (with a warning from `make tools.check`).
-SHARED_TOOLS := github:kwtucker/temp-ssh-key github:kwtucker/vpn conda:socat conda:bash
+SHARED_TOOLS := github:kwtucker/temp-ssh-key github:kwtucker/vpn conda:socat github:vi/websocat conda:bash
 
 # ── Module ownership ──────────────────────────────────────────────────────────
 # Define every tracked module explicitly, including modules that own no tools, so
@@ -69,6 +69,7 @@ TOOLS_nvim := \
 	aqua:BurntSushi/ripgrep
 TOOLS_psql :=
 TOOLS_fonts :=
+TOOLS_macos :=
 TOOLS_rust := rust
 TOOLS_agents :=
 TOOLS_opencode := http:opencode

@@ -48,6 +48,7 @@ configuration, and cleanup effects.
 | [golang](golang/README.md) | Go environment and shared Go tools |
 | [helm](helm/README.md) | Helm completions and Rancher Desktop alias |
 | [kubernetes](kubernetes/README.md) | kubectl aliases, selection, and debugging helpers |
+| [macos](macos/README.md) | Finder, typing, dialog, Dock, and screenshot defaults (macOS only) |
 | [nvim](nvim/README.md) | LazyVim, language tooling, diff review, and ACP chat |
 | [opencode](opencode/README.md) | OpenCode V2 server and terminal configuration |
 | [psql](psql/README.md) | PostgreSQL client preferences and paths |
