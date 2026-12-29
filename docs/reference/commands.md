@@ -48,7 +48,7 @@ These commands change state; review affected modules first.
 | Command | Writes / side effects |
 | --- | --- |
 | `make upgrade.tools` | Upgrade within selectors, refresh lockfile/completions, prune |
-| `make upgrade.bump` | Rewrite eligible `mise.toml` pins, re-lock four platforms, refresh completions, prune, validate; excludes `http:opencode` |
+| `make upgrade.bump` | Rewrite eligible `mise.toml` pins, re-lock four platforms, refresh completions, prune, validate |
 | `make MODULE.upgrade` | Module-specific updates if an upgrade target exists; otherwise skip |
 | `make upgrade.plugins` | Module upgrade targets; may access network and change plugin/config state |
 | `make upgrade.all` | Tool and module updates |
@@ -60,8 +60,8 @@ These commands change state; review affected modules first.
 `make upgrade.bump` is opt-in and rewrites `mise.toml`; `make upgrade.tools` and
 `make upgrade.all` stay within the configured selectors. It aborts before
 rewriting pins when mise cannot see a GitHub token (normally exported from `gh`
-by `git/env.zsh`). `http:opencode` is excluded because its four platform digests
-must be replaced along with the version.
+by `git/env.zsh`). `http:opencode` is included; `mise.lock` records its
+per-platform SHA-256 digests on every bump.
 
 Shared cleanup can remove a module cache directory recursively, owned config
 links, and empty module data directories. Module-specific cleanup may also

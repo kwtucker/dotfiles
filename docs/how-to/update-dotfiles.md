@@ -46,8 +46,8 @@ FORCE=1 ./install
 `make outdated` prints two sections: versions within the configured selectors
 and bump candidates outside them. Bumps are opt-in: `make upgrade.bump` rewrites
 eligible pins, re-locks the four recorded platforms, refreshes completions,
-prunes, and runs `make tools.check`. It excludes `http:opencode` because its four
-SHA-256 digests must be replaced with the version; bump that entry by hand.
+prunes, and runs `make tools.check`. `http:opencode` is bumped the same way; its
+per-platform SHA-256 digests are computed and recorded in `mise.lock`.
 
 GitHub-backed bumps resolve release metadata through the API. Without a token,
 the unauthenticated rate limit can abort a bump partway through. `git/env.zsh`

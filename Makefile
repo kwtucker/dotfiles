@@ -283,7 +283,7 @@ upgrade.tools: ## Upgrade mise tools within pinned ranges + refresh lockfile/com
 	done
 	@$(MAKE) prune.tools
 
-upgrade.bump: ## Rewrite mise.toml pins to eligible versions (opt-in; excludes http:opencode)
+upgrade.bump: ## Rewrite mise.toml pins to eligible versions (opt-in)
 	@echo "== Bump candidates =="
 	@# Stream API lookups live; mise prints headers on a TTY, so inject only when piped.
 	@if [ -t 1 ]; then \
@@ -301,7 +301,7 @@ upgrade.bump: ## Rewrite mise.toml pins to eligible versions (opt-in; excludes h
 	fi
 	@echo ""
 	@echo "== Applying pin bumps =="
-	@MISE_YES=1 mise upgrade --yes --bump --exclude http:opencode
+	@MISE_YES=1 mise upgrade --yes --bump
 	@mise lock --global --platform $(LOCK_PLATFORMS)
 	@mise reshim
 	@for m in $(COMPLETION_MODULES); do \
@@ -314,7 +314,6 @@ upgrade.bump: ## Rewrite mise.toml pins to eligible versions (opt-in; excludes h
 	@$(MAKE) tools.check
 	@echo ""
 	@echo "Review: git diff -- mise.toml mise.lock"
-	@echo "http:opencode was excluded: bump version and its four SHA-256 digests manually."
 
 prune.tools: ## Remove superseded mise tool versions (keeps referenced ones)
 	@MISE_YES=1 mise prune --yes
