@@ -6,6 +6,7 @@ M.maintenance = vim.env.NVIM_MAINTENANCE == "1"
 
 -- These tools are present in both mise manifests. Do not silently substitute
 -- an independently updated Mason installation if a mise install is missing.
+---@type table<string, boolean>
 M.mise_packages = {
   gopls = true,
   goimports = true,
@@ -25,28 +26,32 @@ M.workspace_packages = {
   "actionlint",
   "docker-compose-language-service",
   "dockerfile-language-server",
+  "emmylua_ls",
   "helm-ls",
   "json-lsp",
-  "lua-language-server",
   "mbake",
   "shellcheck",
   "shfmt",
   "stylua",
-  "taplo",
   "terraform-ls",
+  "tombi",
   "yaml-language-server",
 }
 
+---@type table<string, boolean>
 M.workspace_servers = {
   docker_compose_language_service = true,
   dockerls = true,
+  emmylua_ls = true,
   gopls = true,
   helm_ls = true,
   jsonls = true,
-  lua_ls = true,
-  taplo = true,
   terraformls = true,
+  tombi = true,
   yamlls = true,
 }
+
+---@type string[]
+M.mason_ensure = {}
 
 return M

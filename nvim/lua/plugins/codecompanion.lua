@@ -18,12 +18,15 @@ local function add_buffer_context()
 
   vim.schedule(function()
     if chat.ui.input and chat.ui.input:is_visible() then
-      return chat.ui.input:focus()
+      chat.ui.input:focus()
+      return
     end
 
-    if chat.ui.winnr and vim.api.nvim_win_is_valid(chat.ui.winnr) then
-      vim.api.nvim_set_current_win(chat.ui.winnr)
-      vim.api.nvim_win_set_cursor(chat.ui.winnr, { vim.api.nvim_buf_line_count(chat.bufnr), 0 })
+    local winnr = chat.ui.winnr
+    ---@cast winnr integer?
+    if winnr and vim.api.nvim_win_is_valid(winnr) then
+      vim.api.nvim_set_current_win(winnr)
+      vim.api.nvim_win_set_cursor(winnr, { vim.api.nvim_buf_line_count(vim.api.nvim_win_get_buf(winnr)), 0 })
       vim.cmd("startinsert!")
     end
   end)

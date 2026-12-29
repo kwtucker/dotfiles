@@ -17,7 +17,7 @@ if not vim.uv.fs_stat(lazypath) then
 end
 vim.opt.rtp:prepend(lazypath)
 
-require("lazy").setup({
+local lazy_config = {
   spec = {
     -- add LazyVim and import its plugins
     { "LazyVim/LazyVim", version = "*", import = "lazyvim.plugins" },
@@ -43,4 +43,5 @@ require("lazy").setup({
       },
     },
   },
-})
+}
+require("lazy").setup(lazy_config --[[@as LazyConfig]])

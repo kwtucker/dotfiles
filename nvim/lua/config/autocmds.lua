@@ -27,7 +27,7 @@ vim.api.nvim_create_autocmd("VimEnter", {
   group = startup_group,
   once = true,
   callback = function()
-    local path = vim.fn.argv(0)
+    local path = vim.fn.argv()[1] or ""
     local stats = path ~= "" and vim.uv.fs_stat(path)
     if not stats or stats.type ~= "directory" then
       return

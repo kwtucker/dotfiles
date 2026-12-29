@@ -2,6 +2,7 @@
 vim.g.lazyvim_picker = "fzf"
 vim.g.lazyvim_explorer = "neo-tree"
 vim.g.lazyvim_prettier_needs_config = true
+vim.g.lazyvim_lua_lsp = "emmylua_ls"
 
 local function safe_paste(cmd)
   return function()
@@ -13,6 +14,12 @@ local function safe_paste(cmd)
   end
 end
 
+---@class DotfilesClipboard
+---@field name string
+---@field copy table<string, string[]>
+---@field paste table<string, fun(): string[]>
+---@field cache_enabled? boolean
+---@type DotfilesClipboard?
 local clipboard
 
 if vim.env.WAYLAND_DISPLAY and vim.fn.executable("wl-copy") == 1 and vim.fn.executable("wl-paste") == 1 then

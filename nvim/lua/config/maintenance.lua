@@ -1,13 +1,20 @@
 local M = {}
 local timeout = 20 * 60 * 1000
 
+-- Avoid the global `assert`, which EmmyLua resolves to lazy.nvim's test helper.
+local function check(condition, message)
+  if not condition then
+    error(message, 2)
+  end
+end
+
 local function check_plugins()
   local config = require("lazy.core.config")
   for _, notification in ipairs(config.spec.notifs) do
-    assert(notification.level < vim.log.levels.ERROR, notification.msg)
+    check(notification.level < vim.log.levels.ERROR, notification.msg)
   end
   for name, plugin in pairs(config.plugins) do
-    assert(not require("lazy.core.plugin").has_errors(plugin), "Plugin operation failed: " .. name)
+    check(not require("lazy.core.plugin").has_errors(plugin), "Plugin operation failed: " .. name)
   end
 end
 
@@ -31,13 +38,13 @@ local function mason(install, parsers)
   registry.update(function(ok)
     finished, success = true, ok
   end)
-  assert(
+  check(
     vim.wait(timeout, function()
       return finished
     end, 100),
     "Mason registry update timed out"
   )
-  assert(success, "Mason registry update failed")
+  check(success, "Mason registry update failed")
   if not install then
     return
   end
@@ -46,23 +53,27 @@ local function mason(install, parsers)
   if parsers and vim.fn.executable("tree-sitter") == 0 then
     names[#names + 1] = "tree-sitter-cli"
   end
-  local packages = {}
+  local pending = {}
+  local failed
   for _, name in ipairs(names) do
     local package = registry.get_package(name)
-    packages[#packages + 1] = package
-    if not package:is_installed() and not package:is_installing() then
-      package:install()
+    if not package:is_installed() then
+      local handle
+      if not package:is_installing() then
+        handle = package:install()
+        handle:on("closed", function()
+          if not package:is_installed() then
+            failed = package.name
+          end
+        end)
+      end
+      pending[#pending + 1] = { package = package, handle = handle }
     end
   end
-  local failed
-  assert(
+  check(
     vim.wait(timeout, function()
-      for _, package in ipairs(packages) do
-        if not package:is_installed() then
-          if not package:is_installing() then
-            failed = package.name
-            return true
-          end
+      for _, entry in ipairs(pending) do
+        if entry.package:is_installing() or (entry.handle and not entry.handle:is_closed()) then
           return false
         end
       end
@@ -70,23 +81,23 @@ local function mason(install, parsers)
     end, 100),
     "Mason package installation timed out"
   )
-  assert(not failed, "Mason package installation failed: " .. tostring(failed))
+  check(not failed, "Mason package installation failed: " .. tostring(failed))
 end
 
 local function parsers()
   require("lazy").load({ plugins = { "nvim-treesitter" } })
-  assert(LazyVim.treesitter.check(), "Missing Treesitter build requirements")
+  check(LazyVim.treesitter.check(), "Missing Treesitter build requirements")
   local languages = LazyVim.opts("nvim-treesitter").ensure_installed
   local installed = require("nvim-treesitter").install(languages, { summary = true }):wait(timeout)
-  assert(installed, "Treesitter parser installation failed")
+  check(installed, "Treesitter parser installation failed")
 end
 
 -- Headless entry point: Lua/startup/async failures must produce a nonzero exit,
 -- not a misleading successful Make target. Nothing is silently cleaned/uninstalled.
 function M.run(action)
-  assert(vim.env.NVIM_MAINTENANCE == "1" and #vim.api.nvim_list_uis() == 0, "Run maintenance through the nvim Makefile")
+  check(vim.env.NVIM_MAINTENANCE == "1" and #vim.api.nvim_list_uis() == 0, "Run maintenance through the nvim Makefile")
   local ok, err = xpcall(function()
-    assert(vim.v.errmsg == "", vim.v.errmsg)
+    check(vim.v.errmsg == "", vim.v.errmsg)
     if action == "restore" then
       plugins(false)
     elseif action == "upgrade" then
@@ -101,10 +112,10 @@ function M.run(action)
     else
       error("Unknown maintenance action: " .. tostring(action))
     end
-    assert(vim.v.errmsg == "", vim.v.errmsg)
+    check(vim.v.errmsg == "", vim.v.errmsg)
   end, debug.traceback)
   if not ok then
-    vim.api.nvim_err_writeln(tostring(err))
+    io.stderr:write(tostring(err) .. "\n")
     vim.cmd("cquit 1")
     return
   end

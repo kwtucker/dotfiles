@@ -36,7 +36,7 @@ return {
       {
         "<leader>gB",
         function()
-          require("gitsigns").blame_line({ full = true })
+          require("gitsigns.actions").blame_line({ full = true })
         end,
         desc = "Git Blame Line",
       },

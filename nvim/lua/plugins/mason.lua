@@ -4,24 +4,25 @@ return {
   {
     "mason-org/mason.nvim",
     opts = function(_, opts)
-      -- mise/system tools take precedence; Mason supplies editor-only tools.
-      opts.PATH = "append"
+      -- mise/system tools take precedence; Mason's bin is appended in init.lua
+      -- so editor tools are on PATH before mason.nvim loads lazily.
+      opts.PATH = "skip"
       local packages = tools.workspace and vim.deepcopy(tools.workspace_packages)
         or vim.list_extend(vim.deepcopy(opts.ensure_installed or {}), {
           "actionlint",
           "docker-compose-language-service",
           "dockerfile-language-server",
+          "emmylua_ls",
           "eslint-lsp",
           "helm-ls",
           "json-lsp",
-          "lua-language-server",
           "mbake",
           "prettier",
           "pyright",
           "rust-analyzer",
           "shellcheck",
           "shfmt",
-          "taplo",
+          "tombi",
           "vtsls",
           "yaml-language-server",
         })
@@ -43,6 +44,17 @@ return {
   {
     "neovim/nvim-lspconfig",
     opts = function(_, opts)
+      -- Resolve installed plugins so EmmyLua can type-check requires such as
+      -- mason-registry, fzf-lua, and render-markdown.api.
+      opts.servers.emmylua_ls = vim.tbl_deep_extend("force", opts.servers.emmylua_ls or {}, {
+        settings = {
+          emmylua = {
+            workspace = {
+              library = { vim.fn.stdpath("data") .. "/lazy" },
+            },
+          },
+        },
+      })
       local packages = { gopls = "gopls", marksman = "marksman", ruff = "ruff", terraformls = "terraform-ls" }
       local commands = {
         gopls = { "gopls" },

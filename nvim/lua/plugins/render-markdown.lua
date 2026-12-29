@@ -28,18 +28,21 @@ return {
     },
     ft = { "markdown", "norg", "rmd", "org", "codecompanion", "codecompanion_chat_input" },
     config = function(_, opts)
-      require("render-markdown").setup(opts)
+      local render_markdown = require("render-markdown") --[[@as { setup: fun(opts?: table) }]]
+      render_markdown.setup(opts)
+      local api = require("render-markdown.api")
+      local state = require("render-markdown.state")
+      local Snacks = require("snacks")
       Snacks.toggle({
         name = "Render Markdown",
         get = function()
-          return require("render-markdown.state").enabled
+          return state.enabled
         end,
         set = function(enabled)
-          local m = require("render-markdown")
           if enabled then
-            m.enable()
+            api.enable()
           else
-            m.disable()
+            api.disable()
           end
         end,
       }):map("<leader>um")
