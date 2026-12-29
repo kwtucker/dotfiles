@@ -66,20 +66,28 @@ unset for the default config location. If the extension cannot find `nvim`, set
 the platform-specific `vscode-neovim.neovimExecutablePaths` setting in VS Code
 User Settings to the full executable path.
 
-When `vim.g.vscode` is set, the config loads shared editing options and
-`lua/config/vscode.lua` without starting LazyVim. VS Code handles the UI,
-completion, formatting, and language features. The custom mappings are
-`<leader>w` (save), `<Esc>` (clear search), `<leader>e` (toggle the primary
-sidebar, like `Cmd+B` on macOS), `<leader>ff` (Quick Open), `<leader>/` or
-`<leader>fg` (Find in Files), `gd` (definition), and `gr` (references).
-Use `<leader>-` to split below and `<leader><Bar>` (`Space`, `|`) to split right.
-In Normal mode, `Ctrl+h` moves to the left editor split or, from the leftmost
-split, to the visible left sidebar (the file tree when Explorer is active).
-`Ctrl+j/k/l` focuses the editor split below, above, or to the right.
+When `vim.g.vscode` is set, the config starts lazy.nvim with the
+`lazyvim.plugins.extras.vscode` extra, which filters out the LSP, Mason,
+completion, and formatting stack while keeping editing plugins such as
+`flash.nvim` (`s` to jump to a typed pattern, then its label letter),
+`mini.ai`, `nvim-treesitter-textobjects`, and yanky. VS Code handles the UI,
+completion, formatting, and language features; VS Code also owns auto-pairs
+(`vim.g.minipairs_disable = true`). The custom mappings in
+`lua/config/vscode.lua` are loaded last and stay authoritative: `<leader>w`
+(save), `<Esc>` (clear search), `<leader>e` (toggle the primary sidebar, like
+`Cmd+B` on macOS), `<leader>ff` (Quick Open), `<leader>/` or `<leader>fg`
+(Find in Files), `gd` (definition), and `gr` (references). Use `<leader>-` to
+split below and `<leader><Bar>` (`Space`, `|`) to split right. In Normal mode,
+`Ctrl+h` moves to the left editor split or, from the leftmost split, to the
+visible left sidebar (the file tree when Explorer is active). `Ctrl+j/k/l`
+focuses the editor split below, above, or to the right. `Shift+h` / `Shift+l`
+switch to the previous/next VS Code editor tab; `<leader><space>` (two spaces)
+and `<leader>ss` also open Quick Open and Go to Symbol.
 While the Explorer file tree has focus, VS Code handles `Ctrl+l` directly to
-return to the active editor. Use the binding in `vscode-keybindings.json` in
-**Preferences: Open Keyboard Shortcuts (JSON)** for your VS Code profile.
-If you already have bindings, merge the entry into the existing array.
+return to the active editor. To enable it, merge the entry from
+`vscode-keybindings.json` into **Preferences: Open Keyboard Shortcuts (JSON)**
+for your VS Code profile, keeping any existing bindings. VS Code picks up
+`keybindings.json` automatically, without an extension restart.
 
 Run **Neovim: Restart Extension** after changing the config. In a VS Code editor,
 run `:echo $MYVIMRC` to check the loaded init and try `<leader>ff` (Space, `f`, `f`).

@@ -1,6 +1,12 @@
 local M = {}
 
+---@class DotfilesVSCode
+---@field action fun(action: string, opts?: table)
+
 function M.setup()
+  -- VS Code handles auto-pairs natively; the LazyVim vscode extra enables mini.pairs.
+  vim.g.minipairs_disable = true
+  ---@type DotfilesVSCode
   local vscode = require("vscode")
   vim.keymap.set("n", "<leader>w", "<Cmd>write<CR>", { desc = "Save" })
   vim.keymap.set("n", "<Esc>", "<Cmd>noh<CR>", { desc = "Clear search" })
